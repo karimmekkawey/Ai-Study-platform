@@ -1,34 +1,24 @@
 # AI Study Platform
 
-A student project for university students to upload lecture PDFs, generate AI summaries and quizzes, and organize study materials.
+React + Vite frontend using Supabase Auth, PostgreSQL and private Supabase Storage.
 
-## Project structure
-- `frontend/` — React + Vite
-- `backend/` — Node.js + Express + TypeScript
-- `backend/src/` — API source code
+## MVP included
+- Student sign up, sign in and sign out through Supabase Auth
+- Protected student workspace, dashboard and profile
+- Private lecture PDF upload and lecture library
+- Summary and quiz pages with clear pending status until a secure AI function is configured
 
-## Run locally
+## Setup
+1. Run `supabase/migrations/202612020001_initial_schema.sql` in Supabase SQL Editor.
+2. Set Vercel environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (publishable/anon key only).
+3. Redeploy. Configure Supabase Auth Site URL and Redirect URLs with your Vercel domain.
+4. Enable email/password sign-in in Supabase Auth.
 
-### 1. Backend
-```bash
-cd backend
-npm install
-copy .env.example .env
-npm run dev
-```
-Set the values in `backend/.env` before using database, authentication, storage, or AI features.
-
-### 2. Frontend
-Open a second terminal:
+## Local
 ```bash
 cd frontend
 npm install
-copy .env.example .env
 npm run dev
 ```
 
-Frontend runs at http://localhost:5173 and backend at http://localhost:5000.
-
-## Important
-- Never upload `.env` files or API keys to GitHub.
-- This is a starter project structure. Add the database, authentication, PDF, Supabase Storage, and OpenAI implementation to the backend modules before expecting those features to work.
+AI summary and quiz generation still require a server-side function and a private OpenAI API key. Never expose service-role or OpenAI keys in VITE_ variables.
