@@ -48,3 +48,13 @@ drop policy if exists "Students read own lecture files" on storage.objects;
 create policy "Students read own lecture files" on storage.objects for select to authenticated using (bucket_id='lectures' and (storage.foldername(name))[1]=auth.uid()::text);
 drop policy if exists "Students delete own lecture files" on storage.objects;
 create policy "Students delete own lecture files" on storage.objects for delete to authenticated using (bucket_id='lectures' and (storage.foldername(name))[1]=auth.uid()::text);
+
+
+-- Allow signed-in students to save summaries only for their own lectures.
+DROP POLICY IF EXISTS summaries_insert_own_lecture ON public.summaries;
+CREATE POLICY summaries_insert_own_lecture
+ON public.summaries FOR INSERT TO authenticated
+WITH CHECK (EXISTS (
+  SELECT 1 FROM public.lectures l
+  WHERE l.id = lecture_id AND l.user_id = (SELECT auth.uid())
+));
