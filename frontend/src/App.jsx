@@ -12,7 +12,8 @@ function App(){
  useEffect(()=>{if(user)loadLectures()},[user])
  async function loadLectures(){const {data,error}=await supabase.from('lectures').select('id,title,file_url,status,created_at').order('created_at',{ascending:false});if(error)setNotice(error.message);else setLectures(data||[])}
  async function upload(e){e.preventDefault();if(!file||!title.trim())return;if(file.type!=='application/pdf'||file.size>20*1024*1024){setNotice('Choose a PDF file smaller than 20 MB.');return}setUploading(true);setNotice('');try{const path=user.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error:upErr}=await supabase.storage.from('lectures').upload(path,file,{contentType:'application/pdf'});if(upErr)throw upErr;const {error}=await supabase.from('lectures').insert({user_id:user.id,title:title.trim(),file_url:path,status:'uploaded'});if(error){await supabase.storage.from('lectures').remove([path]);throw error}setTitle('');setFile(null);e.target.reset();setNotice('Lecture uploaded successfully.');await loadLectures();setPage('My Lectures')}catch(e){setNotice(e.message)}finally{setUploading(false)}}
- function selectLecture(lecture){setSelectedLecture(lecture);setPage('Summaries');setNotice('');}\n async function logout(){await supabase.auth.signOut();setLectures([]);setPage('Dashboard')}
+ function selectLecture(lecture){setSelectedLecture(lecture);setPage('Summaries');setNotice('');}
+ async function logout(){await supabase.auth.signOut();setLectures([]);setPage('Dashboard')}
  const display=useMemo(()=>user?.user_metadata?.full_name||user?.email?.split('@')[0]||'Student',[user])
  if(loading)return <div className="center-screen">Loading your study space…</div>
  if(!user)return <Auth onAuthed={setUser}/>
